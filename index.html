@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oriximiná Verde – Denúncias ambientais</title>
+  <meta name="description" content="Denuncie desmatamento, queimadas, pesca ilegal e poluição nos rios de Oriximiná, no Pará.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌳</text></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="barra">
+      <a class="marca" href="#inicio">🌳 Oriximiná Verde</a>
+      <nav aria-label="Principal">
+        <a href="#denuncia">Fazer denúncia</a>
+        <a href="#sobre">Sobre</a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="inicio" class="abertura">
+    <div class="conteudo">
+      <h1>Viu algo errado na floresta ou no rio? Conte para nós.</h1>
+      <p>Registre o que aconteceu e marque o local no mapa. Leva menos de dois minutos.</p>
+      <ul class="tipos" aria-label="Tipos de denúncia">
+        <li>Desmatamento</li>
+        <li>Queimadas</li>
+        <li>Pesca ilegal</li>
+        <li>Poluição nos rios</li>
+      </ul>
+      <a href="#denuncia" class="botao">Fazer uma denúncia</a>
+    </div>
+  </section>
+
+  <main>
+    <section id="denuncia">
+      <h2>Registrar denúncia ambiental</h2>
+      <p>Você não precisa se identificar. O local exato é a informação mais importante para a denúncia ser verificada.</p>
+
+      <div class="duas-colunas">
+        <form id="formDenuncia" novalidate>
+          <label for="tipo">Tipo de problema</label>
+          <select id="tipo" name="tipo" required>
+            <option value="">Selecione...</option>
+            <option value="Desmatamento">Desmatamento</option>
+            <option value="Queimada">Queimada</option>
+            <option value="Pesca ilegal">Pesca ilegal</option>
+            <option value="Poluição nos rios">Poluição nos rios</option>
+            <option value="Outro">Outro</option>
+          </select>
+
+          <label for="local">Local ou ponto de referência</label>
+          <input type="text" id="local" name="local" required
+                 placeholder="Ex.: comunidade, rio, estrada, igarapé">
+
+          <label for="data">Quando aconteceu? <span class="opcional">(opcional)</span></label>
+          <input type="date" id="data" name="data">
+
+          <label for="descricao">Descrição</label>
+          <textarea id="descricao" name="descricao" rows="4" required
+                    placeholder="O que você viu? Quantas pessoas, máquinas ou barcos? Há quanto tempo?"></textarea>
+
+          <fieldset>
+            <legend>Contato <span class="opcional">(opcional)</span></legend>
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" name="nome" autocomplete="name">
+            <label for="contato">Telefone ou WhatsApp</label>
+            <input type="tel" id="contato" name="contato" autocomplete="tel">
+            <p class="ajuda">Deixe em branco para denunciar de forma anônima. Usamos o contato só para pedir mais detalhes.</p>
+          </fieldset>
+
+          <p class="ajuda">Tem foto ou vídeo? Anexe na conversa do WhatsApp que vai abrir ao enviar.</p>
+
+          <p class="erro" id="erro" role="alert"></p>
+          <button type="submit" class="botao principal">Enviar denúncia pelo WhatsApp</button>
+        </form>
+
+        <div class="mapa-bloco">
+          <h3>Marque o local no mapa</h3>
+          <div id="mapa" role="application" aria-label="Mapa para marcar o local da denúncia"></div>
+          <div class="mapa-acoes">
+            <button type="button" id="usarLocalizacao" class="botao leve">Usar minha localização</button>
+            <span id="coordenadas">Toque no mapa para marcar o ponto.</span>
+          </div>
+          <div class="confirmacao" id="confirmacao" role="status">
+            Denúncia pronta. Se o WhatsApp não abriu, <a id="linkZap" href="#" target="_blank" rel="noopener">toque aqui para abrir</a>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre">
+      <h2>Sobre o projeto</h2>
+      <p>O Oriximiná Verde ajuda moradores a avisar sobre crimes ambientais na floresta, no Rio Trombetas e nas comunidades do município. Cada denúncia traz o local marcado no mapa para facilitar a verificação.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="conteudo">
+      Oriximiná Verde · Oriximiná, Pará · Mapa © colaboradores do <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
